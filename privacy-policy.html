@@ -94,12 +94,12 @@
 <div class="wrap">
   <header>
     <div class="app-name">VOID</div>
-    <div class="updated">Last updated: 2026-11-11</div>
+    <div class="updated">Last updated: 2026-12-11</div>
   </header>
 
   <h1>VOID — Privacy Policy</h1>
 
-  <p><strong>Last updated:</strong> 2026-11-11</p>
+  <p><strong>Last updated:</strong> 2026-12-11</p>
 
   <h2>What VOID Is</h2>
   <p>VOID is a social music sharing app where you pick one song each day to share with friends. This privacy policy explains what data we collect, why, and what we do with it.</p>
@@ -110,7 +110,7 @@
     <li>We use anonymized, aggregate music trend data (like "the top 10 most-picked songs this week") to help music industry professionals understand what people are actually listening to. <strong>This is how VOID stays free.</strong></li>
     <li>We <strong>never</strong> sell your personal information. Ever. No names, no emails, no listening habits tied to you.</li>
     <li>We don't run ads.</li>
-    <li>Data selling is <strong>not currently active</strong>. When we reach sufficient scale (~10,000 users), we may begin selling aggregate, de-identified trend reports. You can opt out of this at any time.</li>
+    <li>Data selling is <strong>not currently active</strong>. When we reach sufficient scale (~10,000 users), we may begin selling aggregate, de-identified trend reports. Your activity is only counted if you turn on “Include me in anonymous trend reports” in Settings → Privacy and data. It is off unless you choose it.</li>
   </ul>
 
   <h2>Data We Collect</h2>
@@ -176,7 +176,7 @@
     <li>"Love-to-not-for-me ratios by song"</li>
   </ul>
   <p>We may share or sell these <strong>aggregate, anonymized trend reports</strong> to music industry professionals (record labels, playlist curators, A&amp;R teams). This data helps them understand what real people are genuinely excited about — not what an algorithm pushed.</p>
-  <p><strong>Currently, data selling is disabled.</strong> We will only begin selling trend reports once we reach sufficient scale (~10,000 users) and will notify you in the app before this activates. Even after selling begins, you can opt out at any time in Settings → Privacy and data (“Leave me out of trend reports”) — your data will be excluded from all sold reports.</p>
+  <p><strong>Currently, data selling is disabled.</strong> We will only begin selling trend reports once we reach sufficient scale (~10,000 users) and will notify you in the app before this activates. Your activity is only counted in these reports if you turn on “Include me in anonymous trend reports” in Settings → Privacy and data. It is off unless you choose it, and you can turn it off again at any time.</p>
   <p><strong>To be clear:</strong> we sell trend reports about songs and artists, not data about you. There is no way to identify any individual user from these reports.</p>
 
   <h2>What We Never Do</h2>
@@ -206,16 +206,19 @@
     <li><strong>Delete</strong> your account and all associated personal data at any time from the app settings.</li>
     <li><strong>Opt out</strong> of push notifications through your device settings.</li>
     <li><strong>Request</strong> a copy of your personal data by emailing us.</li>
-    <li><strong>Opt out of data selling</strong> — If you live in California (CCPA) or simply prefer not to have your data included in aggregate trend reports, you can turn on “Leave me out of trend reports” in Settings → Privacy and data. This ensures your analytics events are excluded from any sold reports.</li>
+    <li><strong>Stay out of trend reports</strong> — Your activity is left out of aggregate trend reports unless you turn on “Include me in anonymous trend reports” in Settings → Privacy and data. If you turned it on, you can turn it off at any time (this is also your CCPA opt-out of sale).</li>
   </ul>
   <p>If you're in the EU (GDPR) or California (CCPA), you have additional rights including the right to data portability, the right to know what data we've collected, and the right to request deletion. Contact us and we'll handle it within 30 days.</p>
 
   <h2>Third-Party Services</h2>
   <ul>
     <li><strong>Supabase</strong> — hosts our database and authentication (their privacy policy: <a href="https://supabase.com/privacy">https://supabase.com/privacy</a>)</li>
-    <li><strong>Spotify API</strong> — used for song search only when you connect your account</li>
-    <li><strong>Apple Push Notification Service</strong> — delivers push notifications to iOS devices</li>
+    <li><strong>Railway</strong> — runs our server</li>
+    <li><strong>Spotify API</strong> — song search. Our server searches on your behalf with VOID's own credentials; you never connect a Spotify account, and we don't store your searches</li>
+    <li><strong>Apple iTunes Search API and Deezer</strong> — find the 30-second preview of the song you post. Our server sends them the song's title, artist and ISRC, nothing about you</li>
+    <li><strong>Expo push service and Apple Push Notification Service</strong> — deliver push notifications to your iPhone</li>
     <li><strong>Odesli/song.link</strong> — generates cross-platform song links</li>
+    <li><strong>Sentry</strong> — error and crash reports. Our server's reports carry your user ID so we can trace a failing request; the app's reports carry the device model, iOS version and app version. Neither includes your songs or photos (their privacy policy: <a href="https://sentry.io/privacy/">https://sentry.io/privacy/</a>)</li>
   </ul>
 
   <h2>Security</h2>
