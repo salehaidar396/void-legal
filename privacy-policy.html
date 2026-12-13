@@ -140,26 +140,26 @@
   <h3>Reports and Safety Reviews</h3>
   <p>When someone reports a post or an account, VOID's team reviews it. To do that, we can see the reported post and photo, and the account it came from: its profile, recent songs and photos, email address, and past reports. We may remove posts, clear a display name, prompt answers, Instagram username or profile photo, or suspend or delete accounts that break our <a href="terms-of-service.html">Terms</a>. A post reported by three different people is hidden until we've looked at it. We keep a record of each of these actions (what was done, to which account and why), even after the account is deleted, so we can handle appeals and repeat problems.</p>
 
-  <h3>Streaming Service Connections</h3>
-  <p>If you connect a streaming service (like Spotify), we store your access token and refresh token to search for songs on your behalf. We never access your streaming history or playlists.</p>
+  <h3>Music Services</h3>
+  <p>You do not connect a streaming account to use VOID. Our server searches Spotify with VOID's own credentials, and short previews come from iTunes or Deezer. We do not receive your streaming-service password, listening history or playlists. “Open in” hands the song link to the music app you choose. Legacy connection credentials, if held from an earlier beta, can be removed by disconnecting that service or deleting your account.</p>
 
   <h3>Anonymous Analytics Events</h3>
   <p>When you submit a song or react to one, we log an <strong>anonymous</strong> event that contains only the song metadata (title, artist, album, Spotify track ID) and the event type. <strong>These events contain no user IDs, no email addresses, and no personally identifiable information.</strong> They cannot be traced back to you.</p>
 
   <h3>Posting Region</h3>
-  <p>Everyone in the same region gets the daily window at the same time. When you open the app, it reads your phone's time zone (for example "Asia/Dubai") and we store which of four broad regions you're in: Americas, Europe, West Asia or East Asia. We don't store the time zone in your account, and we never use your location. Our server logs note the time zone the app reported, so we can fix a wrong region; those logs are deleted automatically within 30 days. You can choose your region yourself in Settings → Posting region.</p>
+  <p>Everyone in the same posting region gets the daily window at the same time. The app reports your phone's time zone, such as “Asia/Dubai”. We store that time-zone identifier and your broad posting region (Americas, Europe, West Asia or East Asia) with your account to select the regional window and respect notification quiet hours. This is not GPS location, and VOID does not request location permission. You can choose your posting region in Settings → Posting region; the phone's time zone is still used for quiet hours. These account fields are removed when you delete your account. Operational logs may also contain the reported time zone and are retained for up to 30 days.</p>
 
   <h3>Push Notification Tokens</h3>
   <p>If you enable notifications, we store your device's push token to send you alerts when the daily window opens and when a friend nudges you.</p>
 
   <h3>Discover (only if you turn it on)</h3>
-  <p>Discover is off unless you turn it on. When it is on:</p>
+  <p>Discover is currently paused across VOID. Existing opt-ins can turn it off in Settings → Privacy even while it is paused. While paused, Discover does not share your song history, photos or Instagram username with non-friends. If Discover is enabled later, it remains off unless you opt in. When both the service and your opt-in are on:</p>
   <ul>
     <li>We compare the artists in the songs you post, plus your profile prompt answers, with other people who have also turned Discover on. Each day you see a few people with the most overlap, and the artists you have in common.</li>
     <li>It works both ways: while you are in Discover, the people matched with you can see your username, display name, profile photo (if you added one), profile colours, prompt answers, Instagram username (if you added one) and songs. They cannot see your friends list or your email.</li>
     <li>Your photos stay friends-only unless you also turn on "Also show my photos".</li>
     <li>People matched with you can love your songs. Loves from Discover are anonymous: you see a count, not who it was.</li>
-    <li>We record when you turned Discover on. Turning it off in Settings → Privacy removes you from everyone's matches straight away, and your songs go back to friends-only.</li>
+    <li>We record when you turned Discover on. Turning it off in Settings → Privacy stops new Discover access and removes you from matches. Photo links already issued can remain usable for up to five minutes; downloaded copies cannot be remotely erased. Sharing a song photo through Discover requires its separate photo permission.</li>
   </ul>
   <p>Matching runs inside our database. It is not shared with anyone, not used for ads, and not part of any trend report. We rely on your consent for it (GDPR Art. 6(1)(a)), which you can withdraw at any time by turning Discover off.</p>
 
@@ -195,8 +195,9 @@
     <li>When you change your username, your previous one is kept for 14 days so that nobody else can take it and you can switch back. After that it's released.</li>
     <li>Photos you attach to a song are deleted automatically once the next day's window opens. Your song stays in your history; only the photo goes. If someone has reported the post, the photo is kept until the report has been reviewed.</li>
     <li>Anonymous analytics events are retained for up to 24 months, then automatically purged. They contain no personal information.</li>
-    <li>Streaming service tokens are kept until you disconnect the service or delete your account.</li>
-    <li>If you delete your account, all personal data is permanently deleted: account info, submissions, reactions, friend connections, nudges, push tokens, streaming tokens, and any photos you uploaded (song photos and your profile photo). Anonymous analytics events that were already logged remain, since they contain no information that could identify you.</li>
+    <li>Any legacy streaming-service connection credentials are kept until you disconnect that service or delete your account; current signup does not create a streaming connection.</li>
+    <li>Account deletion immediately ends account access and removes live account records, submissions, reactions, friend connections, nudges, push tokens and legacy connection credentials. Deletion of uploaded song photos and avatars is recorded in a durable queue and completes asynchronously; temporary Storage outages cause retries. A minimal cleanup record containing the object path and account identifier remains until file removal succeeds. Anonymous analytics events already logged remain because they do not identify an account.</li>
+    <li>Encrypted database backups are retained for up to 30 days, and encrypted photo backups for up to 14 days, in private GitHub Actions artifacts. Data deleted from the live service may remain in those restricted backups until they expire. Backups are not used for normal account access. After a restore, deletion requests made after the backup must be reconciled before service resumes so deleted data is not republished.</li>
   </ul>
 
   <h2>Your Rights</h2>
@@ -218,14 +219,15 @@
     <li><strong>Apple iTunes Search API and Deezer</strong> — find the 30-second preview of the song you post. Our server sends them the song's title, artist and ISRC, nothing about you</li>
     <li><strong>Expo push service and Apple Push Notification Service</strong> — deliver push notifications to your iPhone</li>
     <li><strong>Odesli/song.link</strong> — generates cross-platform song links</li>
-    <li><strong>Sentry</strong> — error and crash reports. Our server's reports carry your user ID so we can trace a failing request; the app's reports carry the device model, iOS version and app version. Neither includes your songs or photos (their privacy policy: <a href="https://sentry.io/privacy/">https://sentry.io/privacy/</a>)</li>
+    <li><strong>Sentry</strong> — crash, performance and other diagnostic reports. Backend reports may carry your user ID to trace a failing request; app reports include technical device, operating-system and app-version information. We declare diagnostics as linked to identity in our App Store privacy details. Reporting is configured not to attach request bodies, screenshots, view hierarchies or local variables; credential fields and signed-URL queries are filtered. Their privacy policy: <a href="https://sentry.io/privacy/">https://sentry.io/privacy/</a>.</li>
+    <li><strong>GitHub Actions</strong> — encrypted database and photo backup artifacts with the retention periods described above.</li>
   </ul>
 
   <h2>Security</h2>
   <p>We use industry-standard security practices: encrypted connections (HTTPS), hashed passwords via Supabase Auth, and row-level security on our database. Analytics events are stored in a table that only our server can access — no client-side access is possible.</p>
 
   <h2>Children's Privacy</h2>
-  <p>VOID is not intended for children under 13. We do not knowingly collect personal information from children under 13. If we become aware that a user is under 13, we will delete their account immediately. If you believe a child under 13 has provided us with personal information, contact us and we will delete it.</p>
+  <p>VOID's eligibility policy is the same as in our <a href="terms-of-service.html">Terms</a>: you must be at least 13, or at least 14 if you reside in the European Union, and have a parent or guardian's permission if you are under 18. Signup requires an explicit confirmation of these requirements; we do not ask for a birthdate or precise location for this confirmation. If we learn an account is below the required age, we remove the account and queue its files for deletion. Contact us if you believe a child below the required age has provided personal information.</p>
 
   <h2>Changes</h2>
   <p>If we make material changes to this policy, we'll notify you through the app before they take effect.</p>
